@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17222b">
+<meta name="robots" content="noindex">
+<title>Biblioteca</title>
+<link rel="icon" href="/static/icone.svg">
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<div id="porta" class="porta" hidden></div>
+<div id="app" hidden>
+  <header class="topo">
+    <button id="menu" class="so-cel" aria-label="Abrir as estantes">☰</button>
+    <a href="#/" class="marca">Biblioteca <small id="versao"></small></a>
+    <form id="busca" role="search"><input type="search" name="q" placeholder="Procurar em todos os documentos" aria-label="Procurar" autocomplete="off"></form>
+    <button id="enviar-pasta">Enviar pasta</button>
+    <button id="enviar" class="primario">Enviar documentos</button>
+    <input id="arquivos" type="file" multiple hidden>
+    <input id="pasta" type="file" webkitdirectory multiple hidden>
+  </header>
+  <nav id="estantes" aria-label="Estantes"></nav>
+  <main id="tela" tabindex="-1"></main>
+</div>
+<dialog id="janela" aria-label="Escolher a pasta dos documentos"></dialog>
+<div id="envios" hidden aria-live="polite"></div>
+<div id="soltar" hidden><p>Solte aqui arquivos ou pastas. As subpastas vão junto.</p></div>
+<div id="aviso" role="status"></div>
+<script src="/static/estante.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

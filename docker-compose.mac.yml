@@ -1,0 +1,10 @@
+# Só no Mac:  docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build
+# No Mac, o Docker só mostra o que estiver em Docker Desktop > Settings > Resources > File sharing (/Users e /Volumes já vêm).
+services:
+  biblioteca:
+    volumes: !override
+      - ./dados:/dados
+      - ./documentos:/arquivos
+      - ./entrada:/entrada
+      - /Users:/maquina/Users
+      - /Volumes:/maquina/Volumes

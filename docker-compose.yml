@@ -1,0 +1,34 @@
+# Biblioteca: documentos classificados com a K-ia, pesquisa e backup criptografado no Google Drive.
+#   docker compose up -d --build
+#   docker logs biblioteca                # mostra o código de primeiro acesso
+#   http://SEU-SERVIDOR:9180
+# Não tem .env: tudo se ajusta na aba Configurações, inclusive a pasta dos documentos. Aqui fica só o que é do Docker.
+# No Mac: docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build
+name: biblioteca
+
+services:
+  biblioteca:
+    build: .
+    image: biblioteca:1.10.0
+    container_name: biblioteca
+    restart: unless-stopped
+    ports:
+      - "9180:9180"                                      # outra porta: mude só o número da esquerda
+    volumes:
+      - ./dados:/dados                                   # catálogo e configuração: sempre em disco local, nunca no NAS
+      - ./documentos:/arquivos                           # pasta padrão dos documentos (se muda na aba Configurações)
+      - ./entrada:/entrada                               # o que cair aqui entra sozinho
+      # O disco da máquina, para escolher na aba Configurações qualquer pasta para os documentos. NAS montado depois aparece sozinho (rslave).
+      # O programa roda como usuário comum (o dono da pasta dos documentos), então só grava onde esse usuário pode.
+      # Prefere liberar só um lugar? Troque por, ex.:  - /dados:/maquina/dados:rslave
+      - /:/maquina:rslave
+    shm_size: "1gb"                                      # memória para abrir livros de Azkaban sem passar pelo disco
+    extra_hosts:
+      - "host.docker.internal:host-gateway"              # a K-ia rodando nesta mesma máquina
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]       # só para o começo (dono das pastas); o programa roda sem nenhuma
+#    networks: [default, rede_local]                     # Cloudflare Tunnel: tire o # destas linhas e crie a rota http://biblioteca:9180
+#networks:
+#  rede_local:
+#    external: true
